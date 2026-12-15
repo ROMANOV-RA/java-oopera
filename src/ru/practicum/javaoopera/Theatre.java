@@ -77,8 +77,8 @@ public class Theatre {
 
         //Вывод текста либретто
         System.out.println("Либретто оперы:");
-        System.out.println(showOpera.getLibrettoText());
+        showOpera.printLibrettoText();
         System.out.println("Либретто балета:");
-        System.out.println(showBallet.getLibrettoText());
+        showBallet.printLibrettoText();
     }
 }

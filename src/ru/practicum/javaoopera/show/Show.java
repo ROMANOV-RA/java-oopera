@@ -3,13 +3,15 @@ package ru.practicum.javaoopera.show;
 import ru.practicum.javaoopera.person.Actor;
 import ru.practicum.javaoopera.person.Director;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Show {
-    private final String title;
-    private final int duration;
-    private final Director director;
-    private final List<Actor> listOfActors;
+    protected final String title;
+    protected final int duration;
+    protected final Director director;
+    protected final List<Actor> listOfActors;
 
     public Show(String title, int duration, Director director, List<Actor> listOfActors) {
         this.title = title;
@@ -26,9 +28,7 @@ public class Show {
     public void printListOfActors() {
         System.out.println("Список актеров спектакля: ");
         for (Actor actor : listOfActors) {
-            System.out.println(actor.getName() + " "
-                    + actor.getSurname() + " ("
-                    + actor.getHeight() + ")");
+            System.out.println(actor);
         }
     }
 
@@ -41,14 +41,24 @@ public class Show {
     }
 
     public void replaceActor(Actor newActor, String surName) {
+        if (isSameSurname(surName)) {
+            System.out.println("Найдено больше одного кандидата на замену\n");
+            return;
+        }
         for (Actor actor : listOfActors) {
             if (actor.getSurname().equals(surName)) {
-//                listOfActors.remove(actor);
-//                listOfActors.add(newActor);
                 listOfActors.set(listOfActors.indexOf(actor), newActor);
                 return;
             }
         }
         System.out.println("Актера с фамилией " + surName + " нет в списке\n");
+    }
+
+    private boolean isSameSurname(String surName) {
+        List<String> surNames = new ArrayList<>();
+        for (Actor actor : listOfActors) {
+            surNames.add(actor.getSurname());
+        }
+        return Collections.frequency(surNames, surName) > 1;
     }
 }

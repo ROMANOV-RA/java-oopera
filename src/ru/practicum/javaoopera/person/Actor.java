@@ -10,28 +10,22 @@ public class Actor extends Person {
         this.height = height;
     }
 
-    public int getHeight() {
-        return height;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
         Actor actor = (Actor) o;
-        return getName().equals(actor.getName())
-                && getSurname().equals(actor.getSurname())
-                && getHeight() == actor.getHeight();
+        return height == actor.height;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getName(), getSurname(), getHeight());
+        return Objects.hash(super.hashCode(), height);
     }
 
     @Override
     public String toString() {
-        return "Actor{" +
-                "height=" + height +
-                "} " + super.toString();
+        return super.toString()
+                + ", Рост - " + height;
     }
 }
